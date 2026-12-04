@@ -449,7 +449,7 @@ a.btn-secondary:hover, a.btn-hint:hover, a.btn-skip:hover, a.btn-back:hover, a.b
   .ver-tag { padding-left: 6px; padding-right: 6px; }
 }
 
-/* ---------- site additions: 平板（iPad Air 11 吋：直放 820×1180、橫放 1180×820） ---------- */
+/* ---------- site additions: 平板（iPad Air 11"：直放 820×1180、橫放 1180×820） ---------- */
 /* 橫放時不讓瀏覽器自動放大文字（兩指放大照常可以用） */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .fmap-box { flex: none; width: 100%; max-width: 350px; }
@@ -466,9 +466,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
   /* 附圖縮圖：欄寬變大，縮圖跟著加高，不會變成細細一條 */
   .fig-img { height: 320px; }
-  /* 歷史照片：最寬 480 px，照片解析度不夠，再放大會糊 */
+  /* 歷史照片：最寬 480 px，照片原圖不大，再放大會看不清 */
   .hist-photo { max-width: 480px; margin: 0 auto; }
-  /* 全螢幕看圖：一打開就看到整張圖，不超過原始尺寸；要看細節再兩指放大 */
+  /* 全螢幕看圖：一打開就看到整張圖，不超過原圖大小；要看細節再兩指放大 */
   .zoom-body { display: flex; flex-direction: column; align-items: center; }
   .zoom-img {
     flex: none; width: auto; max-width: 100%;
