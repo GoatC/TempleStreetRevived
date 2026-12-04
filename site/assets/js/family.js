@@ -299,7 +299,7 @@ function mapScreen(params, app) {
   </div>
   <main class="content" style="gap: 12px; overflow: visible;">
     <p class="route-note">${ICONS.compass}東在上、北在左；沿新莊路的距離依比例</p>
-    <div style="flex: none; width: 100%; max-width: 350px;">
+    <div class="fmap-box">
       ${FAMILY_MAP_SVG}
     </div>
     <p class="route-note">${ICONS.zoom}可以用兩指放大地圖</p>
