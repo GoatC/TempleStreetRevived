@@ -448,3 +448,32 @@ a.btn-secondary:hover, a.btn-hint:hover, a.btn-skip:hover, a.btn-back:hover, a.b
   .topbar .btn-back { padding-right: 6px; font-size: 16px; }
   .ver-tag { padding-left: 6px; padding-right: 6px; }
 }
+
+/* ---------- site additions: 平板（iPad Air 11 吋：直放 820×1180、橫放 1180×820） ---------- */
+/* 橫放時不讓瀏覽器自動放大文字（兩指放大照常可以用） */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.fmap-box { flex: none; width: 100%; max-width: 350px; }
+.hist-photo { display: block; width: 100%; height: auto; }
+/* 寬度 700 px 以上、高度 600 px 以上才算平板；手機橫放（高度不到 600 px）維持手機版面 */
+@media (min-width: 700px) and (min-height: 600px) {
+  /* 版面欄寬從 480 加到 640，兩側留白，文字大小不變 */
+  .screen { max-width: 640px; }
+  /* 地圖：置中，最寬 480 px，而且整張（含「點開放大」）放得進一個畫面 */
+  .map-fig, .fmap-box {
+    width: min(100%, 480px, calc((100vh - 150px) * 0.547));
+    width: min(100%, 480px, calc((100dvh - 150px) * 0.547));
+    max-width: none; align-self: center;
+  }
+  /* 附圖縮圖：欄寬變大，縮圖跟著加高，不會變成細細一條 */
+  .fig-img { height: 320px; }
+  /* 歷史照片：最寬 480 px，照片解析度不夠，再放大會糊 */
+  .hist-photo { max-width: 480px; margin: 0 auto; }
+  /* 全螢幕看圖：一打開就看到整張圖，不超過原始尺寸；要看細節再兩指放大 */
+  .zoom-body { display: flex; flex-direction: column; align-items: center; }
+  .zoom-img {
+    flex: none; width: auto; max-width: 100%;
+    max-height: calc(100vh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .zoom-note { align-self: stretch; justify-content: center; }
+}

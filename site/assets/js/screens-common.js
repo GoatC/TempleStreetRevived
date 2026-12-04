@@ -231,7 +231,7 @@ function historyScreen(params, app) {
   // 暫定（待問 Hugo）：設計稿的「現場照片：{place}」是佔位框；沒有照片時整塊不顯示。§10 只核准拿掉親子場拍照範例圖，這裡要不要顯示佔位框還沒確認。
   // 之後若在 history JSON 加 photo（圖片路徑）與 photoAlt，就會顯示。
   const photo = h.photo
-    ? `<img src="${esc(h.photo)}" alt="${esc(h.photoAlt || '現場照片：' + h.place)}" style="display: block; width: 100%; height: auto;">`
+    ? `<img src="${esc(h.photo)}" alt="${esc(h.photoAlt || '現場照片：' + h.place)}" class="hist-photo">`
     : '';
   const more = open ? `
     <section id="history-more" style="display: flex; flex-direction: column; gap: 4px;">
